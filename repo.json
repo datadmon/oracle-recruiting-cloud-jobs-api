@@ -1,0 +1,6 @@
+{
+  "name": "oracle-recruiting-cloud-jobs-api",
+  "description": "Read jobs from any Oracle Recruiting Cloud (Oracle HCM) career site in Python without a key: list, filters, full texts, salary fields, and a check against wrong site numbers",
+  "homepage": "https://apify.com/data_daemon/oracle-hcm-jobs-scraper",
+  "topics": ["oracle-recruiting-cloud", "oracle-hcm", "oracle-fusion", "jobs-api", "job-scraper", "career-site", "ats", "python", "hiring-data"]
+}
