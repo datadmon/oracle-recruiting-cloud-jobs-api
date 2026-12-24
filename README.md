@@ -99,6 +99,6 @@ python hosted.py new sites.txt --name my-watchlist --max-cost 2
 
 Agents can call it over MCP at `https://mcp.apify.com/?tools=data_daemon/oracle-hcm-jobs-scraper`. Send an Apify token as bearer token.
 
-Background with more examples: [Oracle Recruiting Cloud jobs API, the endpoints behind every Oracle HCM career site](https://dev.to/datadaemon/oracle-recruiting-cloud-jobs-api-the-public-json-endpoints-behind-every-oracle-hcm-career-site-5eal). For Workday, Greenhouse, Lever, Ashby and SmartRecruiters there is [career-site-jobs-scraper](https://github.com/datadmon/career-site-jobs-scraper).
+Background with more examples: [Oracle Recruiting Cloud jobs API, the endpoints behind every Oracle HCM career site](https://dev.to/daemondata/oracle-recruiting-cloud-jobs-api-the-public-json-endpoints-behind-every-oracle-hcm-career-site-5eal). For Workday, Greenhouse, Lever, Ashby and SmartRecruiters there is [career-site-jobs-scraper](https://github.com/datadmon/career-site-jobs-scraper).
 
 MIT licence. Not connected with Oracle or the employers named here. Found a site that behaves differently? Open an issue with its host.
