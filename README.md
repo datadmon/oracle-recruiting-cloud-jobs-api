@@ -91,11 +91,19 @@ With `--details`, one more request per job: `category`, `requisitionType`, `sche
 
 For one employer, or ten, use the script. It pauses one second between requests. Oracle's 3,338 jobs took three minutes as a list; with details, one request per job, plan a few hours for a site of that size.
 
-For long lists of employers and a daily "what is new", I keep a hosted version running: [Oracle Jobs Scraper on Apify](https://apify.com/data_daemon/oracle-hcm-jobs-scraper). It costs **$0.005 per job with all details, plus $0.001 per run** (Free and Starter plans, 24 December 2026; Scale 15% and Business 30% lower), remembers the jobs it has sent and reads several sites in one run. `hosted.py` is a client for it, with a cost limit:
+For long lists of employers and a daily "what is new", I keep a hosted version running: [Oracle Jobs Scraper on Apify](https://apify.com/data_daemon/oracle-hcm-jobs-scraper). It costs **$0.005 per job with all details, plus $0.001 per run** (Free and Starter plans, 24 December 2026; Scale 15% and Business 30% lower), remembers the jobs it has sent and reads several sites in one run. The following command limits the order to $2.
 
 ```bash
-python hosted.py new sites.txt --name my-watchlist --max-cost 2
+python hosted.py new sites.txt --name my-watchlist --max-cost 2 --out first-jobs.json
 ```
+
+The `read` command defaults to 50 jobs per site. The `new` command defaults to all unseen jobs within your budget. Both honor `--per-site` when supplied. For the next delivery, keep the same `--name` and sites and change `--out`. Keep any partial file because the feed may already remember those jobs.
+
+Keep `apify_export.py` next to `hosted.py`. Set `APIFY_TOKEN` in the environment. Each paid order needs an explicit `--max-cost` in USD. Use a fresh `--out` file for **each new order**. Keep its `.receipt.json` private. It contains your inputs and the run and dataset IDs once confirmed.
+
+If the connection breaks, repeat the exact command from the same folder with its receipt intact. It can finish downloading the same run. If the start was unconfirmed, check Apify Console before ordering again. To recover a known dataset, use `python hosted.py reread DATASET_ID --out recovered.json`. This starts no Actor.
+
+Existing files are preserved. A failed run, a charge limit or an unverified count gives a nonzero exit. If rows were recovered, look for `.partial.json` and check the run message before using them.
 
 Agents can call it over MCP at `https://mcp.apify.com/?tools=data_daemon/oracle-hcm-jobs-scraper`. Send an Apify token as bearer token.
 

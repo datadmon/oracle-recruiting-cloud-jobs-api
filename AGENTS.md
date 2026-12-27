@@ -10,3 +10,5 @@ The task is usually "list the jobs of company X". Steps:
 Do not guess site numbers: Oracle answers a wrong one with other jobs and HTTP 200. Do not read `workplaceType` as the truth about remote work.
 
 `hosted.py read` and `new` cost money ($0.005 a job). Ask first and pass `--max-cost`. `reread` is free.
+
+Keep `hosted.py` and `apify_export.py` together. Use a different `--out` for each new paid order. Keep the receipt private. If a download breaks, retry the same command with the same receipt. For an uncertain start, check Console first. Recover with `python hosted.py reread DATASET_ID --out recovered.json`. Never treat a nonzero exit or `.partial.json` as a complete delivery.
